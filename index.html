@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>企业文化积分看板</title>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,500;0,9..40,700;1,9..40,400&family=Noto+Sans+SC:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <!-- 背景装饰层 -->
+    <div class="bg-layer">
+        <div class="bg-orb bg-orb--1"></div>
+        <div class="bg-orb bg-orb--2"></div>
+        <div class="bg-orb bg-orb--3"></div>
+        <div class="bg-grid"></div>
+    </div>
+
+    <!-- 导航栏 -->
+    <nav class="nav">
+        <div class="nav__brand">
+            <div class="nav__logo">
+                <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
+                    <rect width="28" height="28" rx="8" fill="url(#logo-grad)"/>
+                    <path d="M8 14l4-4 4 4-4 4z" fill="white" opacity="0.9"/>
+                    <path d="M12 10l4-4 4 4-4 4z" fill="white" opacity="0.6"/>
+                    <defs><linearGradient id="logo-grad" x1="0" y1="0" x2="28" y2="28"><stop stop-color="#06D6A0"/><stop offset="1" stop-color="#118AB2"/></linearGradient></defs>
+                </svg>
+                <span class="nav__title">Culture Points</span>
+            </div>
+            <div class="nav__values">以客户为中心，以贡献者为本</div>
+        </div>
+        <div class="nav__actions">
+            <button class="nav__theme-btn" onclick="toggleTheme()" title="切换主题">
+                <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="5" stroke="currentColor" stroke-width="2"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+                <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+            <a href="admin.html" class="nav__link nav__link--admin">
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="M8 1a4 4 0 0 0-4 4v2H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h10a1 1 0 0 0 1-1V8a1 1 0 0 0-1-1h-1V5a4 4 0 0 0-4-4zm2 6H6V5a2 2 0 1 1 4 0v2z"/></svg>
+                管理后台
+            </a>
+            <div class="nav__user">
+                <div class="nav__avatar">张</div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 主内容 -->
+    <main class="main">
+
+        <!-- Hero 区域 -->
+        <section class="hero">
+            <div class="hero__content">
+                <div class="hero__greeting">
+                    <span class="hero__label">MY DASHBOARD</span>
+                    <h1 class="hero__name">你好，张小明</h1>
+                    <p class="hero__dept">技术研发中心 · 前端组</p>
+                </div>
+                <div class="hero__mascot">
+                    <div class="mascot">
+                        <span class="mascot__body">🐼</span>
+                        <div class="mascot__speech">
+                            <span>还差50分解锁「文化之星」徽章！</span>
+                            <div class="mascot__speech-arrow"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="hero__stats">
+                <div class="stat stat--primary">
+                    <div class="stat__value" data-count="1250">0</div>
+                    <div class="stat__label">总积分</div>
+                    <div class="stat__bar"><div class="stat__bar-fill" style="--fill: 62%"></div></div>
+                </div>
+                <div class="stat">
+                    <div class="stat__value" data-count="180" data-prefix="+">0</div>
+                    <div class="stat__label">本月新增</div>
+                </div>
+                <div class="stat">
+                    <div class="stat__value" data-count="18">0</div>
+                    <div class="stat__label">公司排名</div>
+                </div>
+                <div class="stat">
+                    <div class="stat__value" data-count="3">0</div>
+                    <div class="stat__label">获得徽章</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 双栏布局 -->
+        <div class="grid">
+
+            <!-- 左栏 -->
+            <div class="col col--main">
+
+                <!-- 排行榜 -->
+                <section class="card">
+                    <div class="card__head">
+                        <h2 class="card__title">
+                            <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M10 2l2.5 5 5.5.8-4 3.9.9 5.5L10 14.7 5.1 17.2l.9-5.5-4-3.9 5.5-.8z" fill="#F59E0B"/></svg>
+                            积分排行
+                        </h2>
+                        <span class="card__badge">TOP 20</span>
+                    </div>
+                    <div class="lb">
+                        <div class="lb__item lb__item--gold">
+                            <span class="lb__rank">1</span>
+                            <div class="lb__avatar">王</div>
+                            <div class="lb__info">
+                                <div class="lb__name">王大明</div>
+                                <div class="lb__dept">技术研发中心 · 前端组</div>
+                            </div>
+                            <div class="lb__pts">2,580</div>
+                        </div>
+                        <div class="lb__item lb__item--silver">
+                            <span class="lb__rank">2</span>
+                            <div class="lb__avatar">李</div>
+                            <div class="lb__info">
+                                <div class="lb__name">李小红</div>
+                                <div class="lb__dept">产品运营部 · 用户增长</div>
+                            </div>
+                            <div class="lb__pts">2,345</div>
+                        </div>
+                        <div class="lb__item lb__item--bronze">
+                            <span class="lb__rank">3</span>
+                            <div class="lb__avatar">赵</div>
+                            <div class="lb__info">
+                                <div class="lb__name">赵小强</div>
+                                <div class="lb__dept">市场销售部 · 大客户</div>
+                            </div>
+                            <div class="lb__pts">2,180</div>
+                        </div>
+                        <div class="lb__item">
+                            <span class="lb__rank">4</span>
+                            <div class="lb__avatar">刘</div>
+                            <div class="lb__info">
+                                <div class="lb__name">刘小美</div>
+                                <div class="lb__dept">人力资源部 · 招聘</div>
+                            </div>
+                            <div class="lb__pts">1,950</div>
+                        </div>
+                        <div class="lb__item">
+                            <span class="lb__rank">5</span>
+                            <div class="lb__avatar">陈</div>
+                            <div class="lb__info">
+                                <div class="lb__name">陈小军</div>
+                                <div class="lb__dept">财务部 · 核算</div>
+                            </div>
+                            <div class="lb__pts">1,820</div>
+                        </div>
+                        <div class="lb__item lb__item--me">
+                            <span class="lb__rank">18</span>
+                            <div class="lb__avatar lb__avatar--me">张</div>
+                            <div class="lb__info">
+                                <div class="lb__name">张小明 <span class="lb__me-tag">我</span></div>
+                                <div class="lb__dept">技术研发中心 · 前端组</div>
+                            </div>
+                            <div class="lb__pts">1,250</div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 积分明细 -->
+                <section class="card">
+                    <div class="card__head">
+                        <h2 class="card__title">积分明细</h2>
+                        <div class="tabs">
+                            <button class="tab tab--active">全部</button>
+                            <button class="tab">收入</button>
+                            <button class="tab">支出</button>
+                        </div>
+                    </div>
+                    <div class="tx-list">
+                        <div class="tx tx--in">
+                            <div class="tx__icon">🎉</div>
+                            <div class="tx__body">
+                                <div class="tx__title">参加团队建设活动</div>
+                                <div class="tx__meta">2025-05-05 · 已通过</div>
+                            </div>
+                            <div class="tx__amount">+50</div>
+                        </div>
+                        <div class="tx tx--in">
+                            <div class="tx__icon">💡</div>
+                            <div class="tx__body">
+                                <div class="tx__title">提出流程优化建议</div>
+                                <div class="tx__meta">2025-05-03 · 已通过</div>
+                            </div>
+                            <div class="tx__amount">+30</div>
+                        </div>
+                        <div class="tx tx--in">
+                            <div class="tx__icon">📚</div>
+                            <div class="tx__body">
+                                <div class="tx__title">完成企业文化培训</div>
+                                <div class="tx__meta">2025-04-28 · 已通过</div>
+                            </div>
+                            <div class="tx__amount">+100</div>
+                        </div>
+                        <div class="tx tx--pending">
+                            <div class="tx__icon">⏳</div>
+                            <div class="tx__body">
+                                <div class="tx__title">参加志愿者活动</div>
+                                <div class="tx__meta">2025-05-06 · 审核中</div>
+                            </div>
+                            <div class="tx__amount">+80</div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+
+            <!-- 右栏 -->
+            <div class="col col--side">
+
+                <!-- 快速操作 -->
+                <div class="action-grid">
+                    <!-- 给Ta点个赞 - 单独一行 -->
+                    <button class="action-card action-card--like" onclick="showAppreciateModal()">
+                        <div class="action-card__icon action-card__icon--like">
+                            <span style="font-size:24px">👍</span>
+                        </div>
+                        <div class="action-card__text">
+                            <span class="action-card__title">给Ta点个赞</span>
+                            <span class="action-card__desc">发现同事的闪光点</span>
+                        </div>
+                        <svg class="action-card__arrow" width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="M6 3l5 5-5 5" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    </button>
+                    <!-- 第二行两个卡片 -->
+                    <div class="action-grid-row">
+                    <button class="action-card" onclick="showActivitiesModal()">
+                        <div class="action-card__icon">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2"/><path d="M12 7v5l3 3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+                        </div>
+                        <div class="action-card__text">
+                            <span class="action-card__title">活动报名</span>
+                            <span class="action-card__desc">查看最新活动</span>
+                        </div>
+                        <svg class="action-card__arrow" width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="M6 3l5 5-5 5" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    </button>
+                    <button class="action-card action-card--amber" onclick="showTaskModal()">
+                        <div class="action-card__icon action-card__icon--amber">
+                            <span style="font-size:22px">🎯</span>
+                        </div>
+                        <div class="action-card__text">
+                            <span class="action-card__title">任务挑战</span>
+                            <span class="action-card__desc">发布悬赏任务</span>
+                        </div>
+                        <svg class="action-card__arrow" width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="M6 3l5 5-5 5" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    </button>
+                    <button class="action-card action-card--purple" onclick="showExchangeModal()">
+                        <div class="action-card__icon action-card__icon--purple">
+                            <span style="font-size:22px">🎁</span>
+                        </div>
+                        <div class="action-card__text">
+                            <span class="action-card__title">积分兑换</span>
+                            <span class="action-card__desc">兑换精美礼品</span>
+                        </div>
+                        <svg class="action-card__arrow" width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="M6 3l5 5-5 5" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    </button>
+                    </div><!-- 关闭 action-grid-row -->
+                </div>
+
+                <!-- 热门活动 -->
+                <section class="card">
+                    <div class="card__head">
+                        <h2 class="card__title">热门活动</h2>
+                        <a href="#" class="card__more" onclick="showActivitiesModal(); return false;">查看全部</a>
+                    </div>
+                    <div class="act-list">
+                        <div class="act">
+                            <div class="act__emoji">🏃</div>
+                            <div class="act__body">
+                                <div class="act__name">春季运动会</div>
+                                <div class="act__meta">
+                                    <span class="act__date">5月15日</span>
+                                    <span class="act__pts">+100</span>
+                                </div>
+                            </div>
+                            <button class="act__join" onclick="joinActivity(this)">报名</button>
+                        </div>
+                        <div class="act">
+                            <div class="act__emoji">🎨</div>
+                            <div class="act__body">
+                                <div class="act__name">企业文化创意大赛</div>
+                                <div class="act__meta">
+                                    <span class="act__date">5月20日截止</span>
+                                    <span class="act__pts">+200</span>
+                                </div>
+                            </div>
+                            <button class="act__join" onclick="joinActivity(this)">报名</button>
+                        </div>
+                        <div class="act">
+                            <div class="act__emoji">🌱</div>
+                            <div class="act__body">
+                                <div class="act__name">环保志愿活动</div>
+                                <div class="act__meta">
+                                    <span class="act__date">5月22日</span>
+                                    <span class="act__pts">+80</span>
+                                </div>
+                            </div>
+                            <button class="act__join" onclick="joinActivity(this)">报名</button>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 我的徽章 -->
+                <section class="card">
+                    <div class="card__head">
+                        <h2 class="card__title">我的徽章</h2>
+                        <a href="#" class="card__more">全部</a>
+                    </div>
+                    <div class="badge-row">
+                        <div class="badge badge--earned">
+                            <span class="badge__icon">💡</span>
+                            <span class="badge__name">创新之星</span>
+                        </div>
+                        <div class="badge badge--earned">
+                            <span class="badge__icon">🤝</span>
+                            <span class="badge__name">协作之星</span>
+                        </div>
+                        <div class="badge badge--locked">
+                            <span class="badge__icon">🌟</span>
+                            <span class="badge__name">文化之星</span>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 积分规则 -->
+                <section class="card">
+                    <h2 class="card__title card__title--sm">积分规则</h2>
+                    <ul class="rules">
+                        <li class="rules__item"><span class="rules__dot"></span>参加公司活动 50–200 分</li>
+                        <li class="rules__item"><span class="rules__dot"></span>提出合理化建议 30–100 分</li>
+                        <li class="rules__item"><span class="rules__dot"></span>完成培训课程 50–150 分</li>
+                        <li class="rules__item"><span class="rules__dot"></span>帮助他人 / 团队协作 30–80 分</li>
+                    </ul>
+                </section>
+            </div>
+        </div>
+    </main>
+
+    <!-- 申请加分弹窗 -->
+    <div class="modal" id="applyModal">
+        <div class="modal__overlay" onclick="closeApplyModal()"></div>
+        <div class="modal__box">
+            <div class="modal__head">
+                <h3>申请加分</h3>
+                <button class="modal__x" onclick="closeApplyModal()">
+                    <svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor"><path d="M4.3 4.3a1 1 0 011.4 0L10 8.6l4.3-4.3a1 1 0 111.4 1.4L11.4 10l4.3 4.3a1 1 0 01-1.4 1.4L10 11.4l-4.3 4.3a1 1 0 01-1.4-1.4L8.6 10 4.3 5.7a1 1 0 010-1.4z"/></svg>
+                </button>
+            </div>
+            <div class="modal__body">
+                <div class="field">
+                    <label class="field__label">申请类型</label>
+                    <select class="field__select">
+                        <option>参加公司活动</option>
+                        <option>提出合理化建议</option>
+                        <option>完成培训课程</option>
+                        <option>团队协作 / 帮助他人</option>
+                        <option>其他文化行为</option>
+                    </select>
+                </div>
+                <div class="field">
+                    <label class="field__label">申请理由</label>
+                    <textarea class="field__textarea" placeholder="请详细描述您的文化行为..." rows="4"></textarea>
+                </div>
+                <div class="field">
+                    <label class="field__label">证明材料</label>
+                    <div class="upload" onclick="handleUpload(this)">
+                        <svg width="32" height="32" viewBox="0 0 32 32" fill="none"><rect x="4" y="8" width="24" height="18" rx="3" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="16" r="2" fill="currentColor"/><path d="M4 24l6-6 4 4 4-6 10 8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                        <p>点击或拖拽上传截图</p>
+                        <span>JPG / PNG，最大 5MB</span>
+                    </div>
+                </div>
+            </div>
+            <div class="modal__foot">
+                <button class="btn btn--ghost" onclick="closeApplyModal()">取消</button>
+                <button class="btn btn--fill" onclick="submitApply()">提交申请</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 赞赏同事弹窗 -->
+    <div class="modal" id="appreciateModal">
+        <div class="modal__overlay" onclick="closeAppreciateModal()"></div>
+        <div class="modal__box">
+            <div class="modal__head">
+                <h3>🌹 赞赏同事</h3>
+                <button class="modal__x" onclick="closeAppreciateModal()">
+                    <svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor"><path d="M4.3 4.3a1 1 0 011.4 0L10 8.6l4.3-4.3a1 1 0 111.4 1.4L11.4 10l4.3 4.3a1 1 0 01-1.4 1.4L10 11.4l-4.3 4.3a1 1 0 01-1.4-1.4L8.6 10 4.3 5.7a1 1 0 010-1.4z"/></svg>
+                </button>
+            </div>
+            <div class="modal__body">
+                <div class="field">
+                    <label class="field__label">选择赞赏对象</label>
+                    <select class="field__select" id="appreciateTarget">
+                        <option value="">请选择同事...</option>
+                        <option value="王大明">王大明 - 技术研发中心</option>
+                        <option value="李小红">李小红 - 产品运营部</option>
+                        <option value="赵小强">赵小强 - 市场销售部</option>
+                        <option value="刘小美">刘小美 - 人力资源部</option>
+                    </select>
+                </div>
+                <div class="field">
+                    <label class="field__label">赞赏类型</label>
+                    <div class="flower-options">
+                        <label class="flower-option">
+                            <input type="radio" name="flowerType" value="小红花" checked>
+                            <span class="flower-icon">🌹</span>
+                            <span class="flower-name">小红花</span>
+                        </label>
+                        <label class="flower-option">
+                            <input type="radio" name="flowerType" value="点赞">
+                            <span class="flower-icon">👍</span>
+                            <span class="flower-name">点赞</span>
+                        </label>
+                        <label class="flower-option">
+                            <input type="radio" name="flowerType" value="感谢信">
+                            <span class="flower-icon">💌</span>
+                            <span class="flower-name">感谢信</span>
+                        </label>
+                    </div>
+                </div>
+                <div class="field">
+                    <label class="field__label">赞赏事由 <span class="required">*</span></label>
+                    <textarea class="field__textarea" id="appreciateReason" placeholder="请简要描述您想赞赏的事例..." rows="4"></textarea>
+                </div>
+                <div class="field-note">
+                    <span>💡 提交后需管理员审核，审核通过后对方将获得积分奖励</span>
+                </div>
+            </div>
+            <div class="modal__foot">
+                <button class="btn btn--ghost" onclick="closeAppreciateModal()">取消</button>
+                <button class="btn btn--fill" onclick="submitAppreciate()">送出赞赏</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 任务挑战弹窗 -->
+    <div class="modal" id="taskModal">
+        <div class="modal__overlay" onclick="closeTaskModal()"></div>
+        <div class="modal__box">
+            <div class="modal__head">
+                <h3>🎯 发布悬赏任务</h3>
+                <button class="modal__x" onclick="closeTaskModal()">
+                    <svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor"><path d="M4.3 4.3a1 1 0 011.4 0L10 8.6l4.3-4.3a1 1 0 111.4 1.4L11.4 10l4.3 4.3a1 1 0 01-1.4 1.4L10 11.4l-4.3 4.3a1 1 0 01-1.4-1.4L8.6 10 4.3 5.7a1 1 0 010-1.4z"/></svg>
+                </button>
+            </div>
+            <div class="modal__body">
+                <div class="field">
+                    <label class="field__label">任务标题 <span class="required">*</span></label>
+                    <input type="text" class="field__input" id="taskTitle" placeholder="如：解决一个技术难题">
+                </div>
+                <div class="field">
+                    <label class="field__label">任务描述 <span class="required">*</span></label>
+                    <textarea class="field__textarea" id="taskDesc" placeholder="请详细描述任务内容、要求和验收标准..." rows="4"></textarea>
+                </div>
+                <div class="field-row">
+                    <div class="field">
+                        <label class="field__label">悬赏积分</label>
+                        <input type="number" class="field__input" id="taskPoints" placeholder="500" min="10" max="1000">
+                    </div>
+                    <div class="field">
+                        <label class="field__label">截止日期</label>
+                        <input type="date" class="field__input" id="taskDeadline">
+                    </div>
+                </div>
+                <div class="field-note">
+                    <span>💡 任务发布后需管理员审核，审核通过后将展示在任务大厅</span>
+                </div>
+            </div>
+            <div class="modal__foot">
+                <button class="btn btn--ghost" onclick="closeTaskModal()">取消</button>
+                <button class="btn btn--fill" onclick="submitTask()">发布任务</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 积分兑换弹窗 -->
+    <div class="modal" id="exchangeModal">
+        <div class="modal__overlay" onclick="closeExchangeModal()"></div>
+        <div class="modal__box modal__box--lg">
+            <div class="modal__head">
+                <h3>🎁 积分兑换</h3>
+                <button class="modal__x" onclick="closeExchangeModal()">
+                    <svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor"><path d="M4.3 4.3a1 1 0 011.4 0L10 8.6l4.3-4.3a1 1 0 111.4 1.4L11.4 10l4.3 4.3a1 1 0 01-1.4 1.4L10 11.4l-4.3 4.3a1 1 0 01-1.4-1.4L8.6 10 4.3 5.7a1 1 0 010-1.4z"/></svg>
+                </button>
+            </div>
+            <div class="modal__body">
+                <div class="exchange-balance">
+                    <span>当前可用积分：</span>
+                    <strong>1,250</strong>
+                </div>
+                <div class="exchange-grid">
+                    <div class="exchange-item">
+                        <div class="exchange-icon">☕</div>
+                        <div class="exchange-info">
+                            <div class="exchange-name">星巴克咖啡券</div>
+                            <div class="exchange-pts">500 积分</div>
+                        </div>
+                        <button class="btn btn--fill btn--sm" onclick="exchangeItem(this, '星巴克咖啡券', 500)">兑换</button>
+                    </div>
+                    <div class="exchange-item">
+                        <div class="exchange-icon">📝</div>
+                        <div class="exchange-info">
+                            <div class="exchange-name">阿旺便利贴一份</div>
+                            <div class="exchange-pts">800 积分</div>
+                        </div>
+                        <button class="btn btn--fill btn--sm" onclick="exchangeItem(this, '阿旺便利贴一份', 800)">兑换</button>
+                    </div>
+                    <div class="exchange-item">
+                        <div class="exchange-icon">📚</div>
+                        <div class="exchange-info">
+                            <div class="exchange-name">购书卡 50元</div>
+                            <div class="exchange-pts">600 积分</div>
+                        </div>
+                        <button class="btn btn--fill btn--sm" onclick="exchangeItem(this, '购书卡 50元', 600)">兑换</button>
+                    </div>
+                    <div class="exchange-item">
+                        <div class="exchange-icon">🎧</div>
+                        <div class="exchange-info">
+                            <div class="exchange-name">蓝牙耳机</div>
+                            <div class="exchange-pts">2000 积分</div>
+                        </div>
+                        <button class="btn btn--fill btn--sm" onclick="exchangeItem(this, '蓝牙耳机', 2000)">兑换</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 活动报名弹窗 -->
+    <div class="modal" id="activitiesModal">
+        <div class="modal__overlay" onclick="closeActivitiesModal()"></div>
+        <div class="modal__box modal__box--lg">
+            <div class="modal__head">
+                <h3>文化活动报名</h3>
+                <button class="modal__x" onclick="closeActivitiesModal()">
+                    <svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor"><path d="M4.3 4.3a1 1 0 011.4 0L10 8.6l4.3-4.3a1 1 0 111.4 1.4L11.4 10l4.3 4.3a1 1 0 01-1.4 1.4L10 11.4l-4.3 4.3a1 1 0 01-1.4-1.4L8.6 10 4.3 5.7a1 1 0 010-1.4z"/></svg>
+                </button>
+            </div>
+            <div class="modal__body">
+                <div class="act-grid">
+                    <div class="act-card">
+                        <div class="act-card__visual">🏃</div>
+                        <div class="act-card__info">
+                            <h4>春季运动会</h4>
+                            <p>5月15日 14:00 · 公司体育馆</p>
+                            <span class="act-card__pts">+100 积分</span>
+                            <button class="btn btn--fill btn--sm" onclick="joinActivity(this)">立即报名</button>
+                        </div>
+                    </div>
+                    <div class="act-card">
+                        <div class="act-card__visual">🎨</div>
+                        <div class="act-card__info">
+                            <h4>企业文化创意大赛</h4>
+                            <p>5月20日截止 · 线上提交</p>
+                            <span class="act-card__pts">+200 积分</span>
+                            <button class="btn btn--fill btn--sm" onclick="joinActivity(this)">立即报名</button>
+                        </div>
+                    </div>
+                    <div class="act-card">
+                        <div class="act-card__visual">🌱</div>
+                        <div class="act-card__info">
+                            <h4>环保志愿活动</h4>
+                            <p>5月22日 09:00 · 城市公园</p>
+                            <span class="act-card__pts">+80 积分</span>
+                            <button class="btn btn--fill btn--sm" onclick="joinActivity(this)">立即报名</button>
+                        </div>
+                    </div>
+                    <div class="act-card">
+                        <div class="act-card__visual">📚</div>
+                        <div class="act-card__info">
+                            <h4>读书分享会</h4>
+                            <p>5月25日 15:00 · 会议室A</p>
+                            <span class="act-card__pts">+50 积分</span>
+                            <button class="btn btn--fill btn--sm" onclick="joinActivity(this)">立即报名</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="api.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
